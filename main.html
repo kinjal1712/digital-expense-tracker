@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Document</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background-color: #fef9f4; color: #333; }
+
+    .header { background-color: #3e2723; color: white; padding: 2rem; text-align: center; }
+    .logo-title { display: flex; align-items: center; justify-content: center; gap: 1.5rem; flex-wrap: wrap; }
+    .logo-title img { width: 100px; height: 100px; border-radius: 20px; box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); transition: transform 0.3s, box-shadow 0.3s; }
+    .logo-title img:hover { transform: scale(1.1); box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); cursor: pointer; }
+    .text-block { display: flex; flex-direction: column; align-items: flex-start; }
+    .text-block h1 { font-size: 2.5rem; text-transform: uppercase; }
+    .tagline { font-size: 1rem; color: #ccc; margin-top: 0.5rem; }
+
+    nav { background-color: #6d4c41; display: flex; justify-content: center; gap: 3rem; padding: 1rem 0; }
+    nav a, .dropbtn {
+      color: white; text-decoration: none; font-weight: bold; padding: 1rem 2rem;
+      transition: color 0.3s; border-radius: 8px; background: none; border: none;
+      font-family: inherit; font-size: 1rem; cursor: pointer;
+    }
+    nav a:hover, .dropbtn:hover { color: #ffccbc; }
+    .main-content { background: linear-gradient(to right, #ffe0b2, #ffccbc); }
+    .logout-btn {
+      position: absolute; top: 1rem; right: 1rem; padding: 0.5rem 1rem;
+      background-color: #d32f2f; color: white; border: none; border-radius: 5px;
+      cursor: pointer; font-weight: bold; transition: background-color 0.3s;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="header">
+    <div class="logo-title">
+      <img src="img1.png" alt="Logo" />
+      <div class="text-block">
+        <h1>Digital Expense Tracker</h1>
+        <p class="tagline">Track Smart, Save Smart</p>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="Home.php" style="margin-left:30%;">Home</a>
+    <a href="login1.php" id="login">Login</a>
+
+    <!-- Record link: session check -->
+    <?php if (isset($_SESSION['isLoggedIn']) && $_SESSION['isLoggedIn'] === true): ?>
+      <a href="record.php" id="record">Record</a>
+    <?php else: ?>
+      <a href="login1.php" id="record">Record</a>
+    <?php endif; ?>
+
+    <a href="datacharts.php">Data & Charts</a>
+    <button class="logout-btn" style="margin-top:10%"  onclick="window.location='logout.php'">Logout</button>
+
+  </nav>
+  <script>
+    // Login link alert
+    const loginLink = document.getElementById('login');
+    loginLink.addEventListener('click', function(event) {
+      event.preventDefault();
+      alert('You are being redirected to the login page.');
+      window.location.href = this.href;
+    });
+
+    // Record link alert if user not logged in
+    const recordLink = document.getElementById('record');
+    recordLink.addEventListener('click', function(event) {
+      <?php if (!isset($_SESSION['isLoggedIn']) || $_SESSION['isLoggedIn'] !== true): ?>
+        event.preventDefault();
+        alert('Please log in to access the Record page.');
+        window.location.href = this.href;
+      <?php endif; ?>
+    });
+  </script>
+
+</body>
+</html>
